@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claire's PR Era</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: girlpop hype, but every number is real and plainly explained
+   IDEA: a glossy sticker sheet / bubble pop-up book of her immigration score
+   PICTURE: giant glossy score bubbles (521 now, 539 later) floating over a cutoff meter
+   COLOUR and TYPE: bubblegum pink dominant, lilac support, hot pink accent; Fredoka + Nunito
+   LAYOUT: hero bubbles, timeline, score receipt, cutoff meter, ruled-out list, to-do */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3f1,#2a0f22);--bg2:light-dark(#fff4fa,#3a1530);
+--ink:light-dark(#3b0a2e,#ffe6f4);--soft:light-dark(#7a3466,#f3b8db);
+--pink:light-dark(#ff4fa3,#ff6fb5);--hot:light-dark(#d4006f,#ff8cc6);
+--lilac:light-dark(#c9b6ff,#7b5fd6);--card:light-dark(#ffffffcc,#ffffff14);
+--line:light-dark(#f6a9cf,#7d3a68);--good:light-dark(#0a7a54,#6fe3b2);--no:light-dark(#b3003c,#ff8aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,58px);font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:14px}
+h3{font-size:21px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--bg2)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:center}
+.lede{font-size:19px;color:var(--soft);margin-top:14px}
+.pill{display:inline-block;background:var(--pink);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:14px}
+.bubbles{position:relative;height:420px}
+.b{position:absolute;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;
+background:radial-gradient(circle at 30% 26%,#fff9 0 9%,transparent 10%),radial-gradient(circle at 35% 35%,var(--c1),var(--c2));
+box-shadow:inset -14px -18px 30px #0002,0 18px 40px #d4006f33;animation:float 6s ease-in-out infinite}
+.b .big{font-size:clamp(52px,9vw,86px);font-weight:700}
+.b small{display:block;font-weight:800;font-size:15px;line-height:1.3}
+.b1{--c1:#ff7fbf;--c2:#e0007a;width:min(300px,62vw);aspect-ratio:1;left:0;top:30px}
+.b2{--c1:#cdb8ff;--c2:#7b4fe0;width:min(240px,50vw);aspect-ratio:1;right:0;top:150px;animation-delay:-3s}
+.b3{--c1:#ffd1ea;--c2:#ff8cc6;width:90px;height:90px;right:30%;top:0;animation-delay:-1.5s;color:#3b0a2e}
+.b3 .big{font-size:20px}
+@keyframes float{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.b{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.grid{padding-top:16px;row-gap:34px}
+.card{position:relative;border-radius:32px;padding:26px 22px 22px;color:#3b0a2e;
+background:linear-gradient(160deg,#fff9 0,#fff0 42%),var(--cc,#ffc2e0);
+box-shadow:inset 0 -12px 22px #0000000f,0 14px 30px #d4006f2b;transform:rotate(var(--r,0deg));transition:transform .25s}
+.grid>.card:nth-child(3n+1){--cc:#ffc2e0;--r:-1.1deg}
+.grid>.card:nth-child(3n+2){--cc:#dacdff;--r:.8deg}
+.grid>.card:nth-child(3n+3){--cc:#b9ecdc;--r:-.5deg}
+.card:hover{transform:rotate(0) translateY(-4px)}
+.card .yr{color:#b0005e}
+.badge{position:absolute;top:-20px;right:14px;width:82px;height:82px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;line-height:1;
+background:radial-gradient(circle at 30% 26%,#fffa 0 10%,transparent 12%),radial-gradient(circle at 35% 35%,#ff7fbf,#c8006a);box-shadow:inset -6px -8px 14px #0003,0 8px 18px #c8006a44;transform:rotate(8deg)}
+.badge b{font-family:Fredoka,sans-serif;font-size:26px;font-weight:700}
+.badge small{font-family:Nunito,sans-serif;font-size:11px;font-weight:800;margin-top:3px}
+.card .badge~h3{padding-right:84px;min-height:44px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.yr{font-family:Fredoka,sans-serif;font-size:44px;font-weight:700;color:var(--hot);line-height:1}
+.score{font-family:Fredoka,sans-serif;font-size:34px;font-weight:700}
+.hl{background:var(--pink);color:#fff;border-radius:12px;padding:0 8px;font-weight:800;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:10px 8px;border-bottom:2px dashed var(--line);text-align:left;vertical-align:top}
+th{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+td.n,th.n{text-align:right;white-space:nowrap;font-weight:800}
+tr.tot td{border-bottom:0;font-family:Fredoka,sans-serif;font-size:24px;color:var(--hot)}
+.stacks{display:grid;gap:18px;margin:26px 0 30px}
+.srow{display:grid;grid-template-columns:88px minmax(0,1fr) 84px;gap:14px;align-items:center}
+.syr{font-family:Nunito,sans-serif;font-weight:800;font-size:16px;color:var(--soft)}
+.stot{font-family:Fredoka,sans-serif;font-weight:700;font-size:34px;color:var(--hot);text-align:right}
+.sbar{display:flex;height:58px;border-radius:999px;overflow:hidden;box-shadow:inset 0 -8px 14px #0002,0 10px 24px #d4006f26}
+.seg{display:grid;place-items:center;color:#3b0a2e;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;border-right:3px solid var(--bg);position:relative;
+background-image:linear-gradient(180deg,#fff7 0,#fff0 45%)}
+.seg:last-child{border-right:0}
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.pc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;color:#3b0a2e;border-radius:26px;padding:14px 16px;
+background:linear-gradient(160deg,#fffa 0,#fff0 50%),var(--cc);box-shadow:inset 0 -10px 18px #0000000f,0 10px 22px #d4006f22}
+.dot{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;color:#3b0a2e;
+background:radial-gradient(circle at 30% 26%,#fff 0 10%,transparent 12%),radial-gradient(circle at 40% 35%,#fff,#ffffffaa);box-shadow:inset -4px -6px 10px #0001,0 6px 14px #0002}
+.pc h3{font-size:18px;margin:0 0 4px}
+.chip{display:inline-block;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:3px}
+.chip{margin-left:0;vertical-align:0}
+.up{background:#06573b;color:#fff}.down{background:#8a0030;color:#fff}.same{background:#ffffffb0;color:#3b0a2e}
+.pc small{display:block;color:#3b0a2ecc;font-size:14px;line-height:1.35;margin-top:4px}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr) auto}.srow .sbar{grid-column:1/-1;grid-row:2;height:46px}.seg{font-size:14px}}
+.prof{max-width:860px;margin:0 auto;background:var(--bg2);border-radius:36px;overflow:hidden;box-shadow:0 24px 60px #d4006f33;border:3px solid var(--line);padding-bottom:26px}
+.banner{aspect-ratio:4.8/1;min-height:110px;background:#ffc2e0;position:relative}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:50% calc(38% - 80px);display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#ff4fa355)}
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:0 26px;margin-top:-16px;align-items:end}
+.ava{width:124px;height:124px;border-radius:50%;object-fit:cover;object-position:50% 20%;display:block;border:6px solid var(--bg2);
+outline:4px solid #ff4fa3;outline-offset:-2px;background:#ffc2e0;box-shadow:0 10px 24px #c8006a55}
+.pinfo{padding-top:62px}
+.pname{font-size:clamp(28px,4vw,38px)}
+.verified{display:inline-block;vertical-align:middle;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff4fa3,#9b6bff);border-radius:999px;padding:3px 12px;margin-left:6px}
+.phl{font-weight:600;margin:8px 0 4px}
+.ploc{color:var(--soft);font-size:15px;margin:0}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 26px 4px}
+.pstats div{background:var(--bg);border-radius:22px;padding:12px 14px;text-align:center}
+.pstats b{display:block;font-family:Fredoka,sans-serif;font-size:30px;color:var(--hot);line-height:1.1}
+.pstats span{font-size:13px;font-weight:700;color:var(--soft);line-height:1.3;display:block}
+.psec{padding:20px 26px 8px;font-size:22px}
+.exp{list-style:none;margin:0;padding:0 26px}
+.exp li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:14px 0 14px 30px;position:relative;border-left:3px dotted var(--line);margin-left:10px}
+.exp li::before{content:"";position:absolute;left:-13px;top:16px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,transparent 22%),var(--hot)}
+.exp li.no::before{background:radial-gradient(circle at 32% 28%,#fff 0 18%,transparent 22%),#b9a5c9}
+.exp .dt{font-family:Nunito,sans-serif;font-weight:800;font-size:14px;color:var(--soft);padding-top:2px}
+.exp b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.exp span{display:block;font-size:15px;color:var(--soft)}
+.tag{display:inline-block;font-style:normal;font-size:13px;font-weight:800;border-radius:999px;padding:2px 11px;margin-top:6px;color:#3b0a2e}
+.t1{background:#ff9fcf}.t2{background:#cdb8ff}.t3{background:#e4dde9;color:#5b4a66}
+.certs{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px}
+.certs span{background:linear-gradient(160deg,#fff9,#fff0 50%),#ffe27d;color:#3b0a2e;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px}
+.prof>.note{padding:0 26px}
+@media(max-width:600px){.banner img{object-position:50% 90%}.phead{grid-template-columns:minmax(0,1fr);margin-top:-10px}.ava{width:100px;height:100px;font-size:38px}.pinfo{padding-top:0}
+.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}.exp li{grid-template-columns:minmax(0,1fr);gap:2px}.prof{border-radius:28px}}
+.receipt{margin:34px auto 0;max-width:820px;background:#fffdf7;color:#3b0a2e;border-radius:6px;padding:28px 28px 34px;position:relative;box-shadow:0 18px 40px #d4006f2b;transform:rotate(-.4deg);
+-webkit-mask:radial-gradient(circle 9px at 50% 0,#0000 98%,#000) 0 0/22px 100% repeat-x,radial-gradient(circle 9px at 50% 100%,#0000 98%,#000) 0 0/22px 100% repeat-x;mask-composite:intersect;-webkit-mask-composite:source-in}
+.receipt h3{font-size:28px;text-align:center}
+.rsub{text-align:center;margin:4px auto 16px;font-weight:700;color:#7a3466}
+.receipt ol{margin:0;padding:0;list-style:none;counter-reset:r}
+.receipt li{counter-increment:r;position:relative;padding:14px 0 14px 48px;border-top:2px dashed #f6a9cf;font-size:16px}
+.receipt li::before{content:counter(r);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:700;color:#fff;background:#ff4fa3}
+.receipt li b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:block}
+.receipt a{color:#c8006a;font-weight:800;white-space:nowrap}
+.chat{display:flex;flex-direction:column;gap:16px;max-width:820px;margin:30px auto 0}
+.chat .card{transform:none;max-width:600px;border-radius:30px 30px 30px 8px;box-shadow:0 10px 24px #d4006f26;background:linear-gradient(160deg,#fff9,#fff0 45%),#ffd6ea}
+.chat .card:nth-child(2){align-self:flex-end;border-radius:30px 30px 8px 30px;background:linear-gradient(180deg,#ff6fb5,#d4006f);color:#fff}
+.chat .card:nth-child(3){background:linear-gradient(160deg,#fff9,#fff0 45%),#dacdff}
+.chat .card:hover{transform:none}
+.chat h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.5;margin-right:8px;vertical-align:2px}
+.meter{margin:22px 0 8px}
+.track{position:relative;height:64px;border-radius:999px;background:linear-gradient(90deg,var(--bg2),var(--bg2));border:2px solid var(--line);overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;border-radius:0}
+.z1{background:#ffb3d6aa}.z2{background:#c9b6ffaa;background-image:repeating-linear-gradient(45deg,#fff5 0 6px,transparent 6px 12px)}
+.mark{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--hot);border-radius:4px}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-weight:700;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;font-size:15px;font-weight:700}
+.sw{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.mlabel{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--hot);color:#fff;padding:3px 12px;border-radius:18px;white-space:nowrap;text-align:center;line-height:1.1}
+.mlabel b{display:block;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px}
+.mlabel span{display:block;font-family:Nunito,sans-serif;font-weight:600;font-size:12px;opacity:.95}
+ul.x{list-style:none;padding:0;margin:0}
+ul.x li{padding:12px 0 12px 40px;position:relative;border-bottom:2px dashed var(--line)}
+ul.x li:last-child{border-bottom:0}
+ul.x li::before{content:"";position:absolute;left:0;top:14px;width:26px;height:26px;border-radius:50%;background:var(--c,var(--no))}
+ul.do li{--c:var(--good)}
+.note{font-size:14px;color:var(--soft)}
+a{color:var(--hot)}
+.foot{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.bubbles{height:360px}}
+@media(max-width:600px){table{font-size:15px}.bubbles{height:330px}.b2{top:140px}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap hero">
+ <div>
+  <span class="pill">Canadian permanent residence, explained</span>
+  <h1>Claire's PR era is loading, and it's looking cute</h1>
+  <p class="lede">Claire's Express Entry score will be <span class="hl">521</span> in late 2027, which is right on the edge. One more year of work pushes it to <span class="hl">539</span>, which is very likely enough. Jack comes along for the ride and gets permanent residence too.</p>
+ </div>
+ <div class="bubbles" aria-hidden="true">
+  <div class="b b1"><div><div class="big">521</div><small>late 2027<br>borderline</small></div></div>
+  <div class="b b2"><div><div class="big">539</div><small>late 2028<br>strong</small></div></div>
+  <div class="b b3"><div><div class="big">+40</div></div></div>
+ </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <article class="prof" aria-label="Claire's profile">
+  <div class="banner"><img src="banner.webp" alt=""></div>
+  <div class="phead">
+   <img class="ava" src="claire.jpg" alt="Claire smiling">
+
+   <div class="pinfo">
+    <h2 class="pname">Claire Kenny <span class="verified" title="PR pending">PR pending</span></h2>
+    <p class="phl">Delivering mentoring programmes to help youth build resilience and realise their potential. Also, about to be a permanent resident, obviously.</p>
+    <p class="ploc">Vancouver, BC · UK citizen · born 20 October 1996</p>
+   </div>
+  </div>
+  <div class="pstats">
+   <div><b>521</b><span>Express Entry score, 2027</span></div>
+   <div><b>539</b><span>score, 2028</span></div>
+   <div><b>3+ yrs</b><span>skilled work abroad</span></div>
+   <div><b>+28</b><span>from her man Jack</span></div>
+  </div>
+  <h3 class="psec">Experience</h3>
+  <ol class="exp">
+   <li class="yes"><div class="dt">Oct 2026 to now</div><div><b>Manager of Post-Secondary Programs</b><span>Big Sisters of BC Lower Mainland, Vancouver</span><em class="tag t1">Canadian work + high-wage bonus</em></div></li>
+   <li class="yes"><div class="dt">Apr 2024 to Jul 2026</div><div><b>University Access Officer to London Programme Manager</b><span>The Access Project, London (two promotions in just over two years, she's that girl)</span><em class="tag t2">Skilled foreign work</em></div></li>
+   <li class="no"><div class="dt">Apr to Dec 2023</div><div><b>Contact Center Agent</b><span>MSI Australia, Melbourne</span><em class="tag t3">Doesn't count for points</em></div></li>
+   <li class="yes"><div class="dt">Oct 2021 to Nov 2022</div><div><b>English Second Language Teacher</b><span>SINE Education, Bangkok, 24 classes a week</span><em class="tag t2">Skilled foreign work</em></div></li>
+  </ol>
+  <h3 class="psec">Certifications</h3>
+  <div class="certs"><span>ILM Level 7 Leadership and Management</span><span>MSP</span><span>PRINCE2 Agile Practitioner</span><span>TEFL</span></div>
+  <p class="note" style="margin:10px 0 0">Iconic on a CV, but none of these are a year of university study, so they don't add Express Entry points.</p>
+ </article>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+ <h2>The timeline, bestie</h2>
+ <div class="grid">
+  <div class="card"><div class="yr">Oct 2026</div><h3>She starts at Big Sisters</h3><p>Manager of Post-Secondary Programs, full-time, $70k. Her start date was after her 30th birthday (20 October), so the clock starts here.</p></div>
+  <div class="card"><div class="yr">Oct 2027</div><h3>12 months done, score 521</h3><p>She's now 31 and can join the pool through the Canadian Experience Class (CEC), the route for people with a year of skilled work in Canada. In 2026 a score of 521 would have been invited in most draws.</p></div>
+  <div class="card"><div class="yr">Oct 2028</div><h3>24 months done, score 539</h3><p>She loses 5 points for turning 32 but gains 23 from the extra year of work. 539 beats every CEC cutoff of 2026 by 16 points.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <h2>Where every point comes from</h2>
+ <p>This scoring is the official Comprehensive Ranking System (CRS), the version in force since 3 November 2026, with Jack counted as her partner.</p>
+ <div class="stacks" id="stacks"></div>
+ <div class="pieces" id="pieces"></div>
+ <p class="note" style="margin-top:12px">If she applied without Jack she'd get 523, only 2 more, and Jack wouldn't get permanent residence. Including him is a no-brainer.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+ <h2>So how do cutoffs work?</h2>
+ <p>Every few weeks Canada holds a draw. It decides how many people to invite, say 2,000, and invites the top 2,000 scores in the pool. The cutoff is just the lowest score that got in, so it moves from draw to draw.</p>
+ <div class="meter" role="img" aria-label="Score scale from 495 to 555. 2026 CEC cutoffs ran from 507 to 523. Claire scores 521 in 2027 and 539 in 2028.">
+  <div class="track" id="track"></div>
+  <div class="scale"><span>495</span><span>510</span><span>525</span><span>540</span><span>555</span></div>
+ </div>
+ <div class="legend">
+  <span><i class="sw" style="background:#ffb3d6"></i>2026 CEC cutoffs, 507 to 523</span>
+  <span><i class="sw" style="background:#c9b6ff"></i>Where cutoffs may go now, roughly 525 to 550</span>
+ </div>
+ <div class="chat">
+  <div class="card"><h3>The good news</h3><p>Under the 2026 draws, 521 would have been invited in 16 out of 18 CEC rounds. Only the 523 round was out of reach, and one at exactly 521 would have been a tie-break.</p></div>
+  <div class="card"><h3>The plot twist</h3><p>The new scoring added high-wage points for loads of people, not just Claire, so the whole pool moved up. There have been no CEC draws since the change. A STEM draw on 26 November closed at 547.</p></div>
+  <div class="card"><h3>The verdict</h3><p>521 is a real chance but not a sure thing. 539 in 2028 is a strong score. She only needs one invite, and she stays in the pool in between.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+ <h2>Why her job slays</h2>
+ <div class="grid">
+  <div class="card"><div class="badge"><b>Top</b><small>skill level</small></div><h3>It counts as skilled</h3><p>Canada files her job under code 40030, Managers in social, community and correctional services. Management jobs sit at the top skill level, so it counts. It's based on her duties, not headcount, so having one direct report is fine.</p></div>
+  <div class="card"><div class="badge"><b>+40</b><small>points</small></div><h3>It's a high-wage job</h3><p>IRCC (Immigration, Refugees and Citizenship Canada) lists 40030 in the 1.5x median wage tier, which earns 40 points after 12 months. Her own $70k salary doesn't matter, only the job type does.</p></div>
+  <div class="card"><div class="badge"><b>3+</b><small>years</small></div><h3>Her past jobs help</h3><p>The Access Project in London and teaching in Bangkok add up to 3+ years of skilled foreign experience, which maxes out that part of the score.</p></div>
+ </div>
+
+ <div class="receipt">
+  <h3>The receipts</h3>
+  <p class="rsub">How we checked all of this, so nobody can say we made it up.</p>
+  <ol>
+   <li><b>Her job code is 40030.</b> Canada's official job classification describes 40030 as managers who plan, organise, direct and evaluate social and community programmes, including ones run by nonprofits. That's her role at Big Sisters. All management codes sit at the top skill level, which is what the Canadian Experience Class needs. <a href="https://noc.esdc.gc.ca/Structure/NOCProfile?code=40030&amp;version=2021.0">NOC 40030</a></li>
+   <li><b>One direct report is fine.</b> The code is decided by her duties, like running the programme, its budget and its staff. There's no minimum team size.</li>
+   <li><b>It's in the 1.5x tier, not 1.3x.</b> A CIC News article from October listed it as 1.3x, worth only 20 points. We opened IRCC's official high-wage list twice, and 40030 sits under "at least 1.5 times, but less than twice, the average median wage". Our second research model checked the same page and agreed. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">IRCC high-wage list</a></li>
+   <li><b>That tier is worth 40 points.</b> IRCC's scoring rules give 40 points for 12+ months in a 1.5x job, the same with or without a partner, stacked on top of the normal points for a year of Canadian work. <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring rules</a></li>
+   <li><b>Her $70k doesn't matter.</b> The tier comes from the median wage of everyone in Canada with that job code, not her own pay.</li>
+   <li><b>Her foreign experience adds up to 3+ years.</b> The Access Project (April 2024 to July 2026) plus Bangkok teaching (October 2021 to November 2022) come to about 3 years 4 months of skilled work, within the 10-year window. The contact centre job is a lower skill level, so we left it out.</li>
+   <li><b>We double-checked the maths.</b> The second model first said 501, then 513. Both came from its own mistakes (the wrong tier and ignoring a 50-point cap), and it agreed on 521 once it checked the official pages.</li>
+  </ol>
+ </div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+ <h2>Jack's bit</h2>
+ <div class="grid">
+  <div class="card"><div class="badge"><b>+28</b><small>points</small></div><h3>His degree and English</h3><p>Jack's bachelor's degree gets 8 and his native English gets 20. That almost exactly cancels out what Claire loses by having a partner counted.</p></div>
+  <div class="card"><div class="badge"><b>0</b><small>points</small></div><h3>His work for Tandem</h3><p>His work for Tandem gets no Canadian work points, because self-employment for a UK company doesn't count.</p></div>
+  <div class="card"><div class="badge"><b>PR</b><small>too</small></div><h3>He gets in with her</h3><p>As her common-law partner (they live together, which counts as a partner here), Jack gets permanent residence on the same application.</p></div>
+ </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid">
+ <div>
+  <h2>Routes that aren't it</h2>
+  <ul class="x">
+   <li><b>Job-category draws.</b> Her Bangkok teaching would have counted, but it ended in November 2022, outside the three-year window.</li>
+   <li><b>BC nomination.</b> BC's Provincial Nominee Program has been inviting people on about $98k and up. At $70k she's not close.</li>
+   <li><b>French.</b> It's worth 50 points, but she can't learn it in time.</li>
+   <li><b>PRINCE2 Agile.</b> It's a professional certificate, not a year of post-secondary study, so it gets no points.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>The to-do list</h2>
+  <ul class="x do">
+   <li><b>Keep her work permit valid</b> until she's invited and has applied, possibly into late 2028. Check the expiry date now.</li>
+   <li><b>Take the IELTS General test</b> (International English Language Testing System). The scores above need at least 8.5 in listening, 8 in reading, 7.5 in writing and 7.5 in speaking. Jack needs at least 8, 7, 7 and 7.</li>
+   <li><b>Get both degrees assessed.</b> An Educational Credential Assessment (ECA) proves a UK degree counts in Canada. They take a few weeks, so start early.</li>
+   <li><b>Create her Express Entry profile</b> the day she hits 12 months, then wait for a draw.</li>
+  </ul>
+ </div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap foot">
+ <p>Figures are from IRCC's official scoring rules and high-wage occupation list, and Express Entry draw results, as of 2 December 2026. They assume one bachelor's degree each and the IELTS scores above. Rules and cutoffs can change before 2027.</p>
+ <p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring rules</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">IRCC high-wage occupations</a></p>
+</div>
+</section>
+
+<script>
+{
+ const P=[
+  ['Age','31 in 2027, 32 in 2028','#ff8cc6',90,85],
+  ['Her degree','one bachelor\'s','#ffc58a',112,112],
+  ['Her English','top band in all four skills','#cdb8ff',128,128],
+  ['Canadian work','1 year, then 2','#86dcc8',35,46],
+  ['High-wage bonus','new since November 2026','#ff5fae',40,40],
+  ['Jack','his degree and English','#a6d4ff',28,28],
+  ['Skill combos','degree, English and experience together','#ffe27d',88,100]];
+ const tot=i=>P.reduce((s,p)=>s+p[i],0),max=tot(4);
+ document.getElementById('stacks').innerHTML=[[3,'Late 2027'],[4,'Late 2028']].map(([i,l])=>
+  `<div class="srow"><div class="syr">${l}</div><div class="sbar" style="width:${tot(i)/max*100}%">${P.map(p=>`<div class="seg" title="${p[0]} ${p[i]}" style="flex:${p[i]};background-color:${p[2]}">${p[i]>=60?p[i]:''}</div>`).join('')}</div><div class="stot">${tot(i)}</div></div>`).join('');
+ document.getElementById('pieces').innerHTML=P.map(p=>{const d=p[4]-p[3],c=d>0?'up':d<0?'down':'same',t=d>0?'+'+d+' in 2028':d<0?d+' in 2028':'same in 2028';
+  return `<div class="pc" style="--cc:${p[2]}"><div class="dot">${p[3]}</div><div><h3>${p[0]}</h3><span class="chip ${c}">${t}</span><small>${p[1]}</small></div></div>`}).join('');
+}
+{
+ const lo=495,hi=555,pct=v=>((v-lo)/(hi-lo)*100)+'%';
+ const t=document.getElementById('track');
+ const z=(a,b,c)=>`<div class="zone ${c}" style="left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})"></div>`;
+ t.innerHTML=z(525,550,'z2')+z(507,523,'z1')+[[521,'2027'],[539,'2028']].map(([v,y])=>`<div class="mark" style="left:${pct(v)}"></div><div class="mlabel" style="left:${pct(v)}"><b>${v}</b><span>${y}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
